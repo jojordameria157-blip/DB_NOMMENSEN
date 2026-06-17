@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Filament\Resources\Students\Schemas;
+
+use Filament\Forms;
+use Filament\Schemas\Schema;
+
+class StudentForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                Forms\Components\TextInput::make('namalengkap')
+                    ->label('Nama Lengkap')
+                    ->required()
+                    ->maxLength(255)
+                    ->placeholder('contoh: Muhammad Rizky Pratama'),
+
+                Forms\Components\TextInput::make('namapanggilan')
+                    ->label('Nama Panggilan')
+                    ->required()
+                    ->maxLength(255)
+                    ->placeholder('contoh: Rizky'),
+
+                Forms\Components\TextInput::make('email')
+                    ->label('Email')
+                    ->email()
+                    ->required()
+                    ->maxLength(255)
+                    ->placeholder('contoh: rizky.pratama@gmail.com'),
+
+                Forms\Components\TextInput::make('nomor_hp')
+                    ->label('Nomor HP')
+                    ->required()
+                    ->maxLength(15)
+                    ->placeholder('contoh: 081234567890')
+                    ->helperText('Maksimal 15 digit, format 08xxxxxxxxxx.'),
+
+                Forms\Components\Select::make('jalur')
+                    ->label('Jalur Masuk')
+                    ->options([
+                        'Reguler'  => 'Reguler',
+                        'Beasiswa' => 'Beasiswa',
+                        'Transfer' => 'Transfer',
+                    ])
+                    ->required()
+                    ->placeholder('Pilih jalur masuk'),
+
+                Forms\Components\TextInput::make('programstudi_1')
+                    ->label('Pilihan Program Studi 1')
+                    ->required()
+                    ->maxLength(255)
+                    ->placeholder('contoh: D3 Teknik Komputer'),
+
+                Forms\Components\TextInput::make('programstudi_2')
+                    ->label('Pilihan Program Studi 2')
+                    ->required()
+                    ->maxLength(255)
+                    ->placeholder('contoh: D3 Sistem Informasi'),
+
+                Forms\Components\FileUpload::make('image')
+                    ->label('Foto')
+                    ->image()
+                    ->disk('public')
+                    ->directory('students')
+                    ->visibility('public')
+                    ->imagePreviewHeight('150')
+                    ->maxSize(2048)
+                    ->required()
+                    ->helperText('Upload pas foto. Format: JPG, PNG. Maks 2MB.')
+                    ->columnSpanFull(),
+            ])
+            ->columns(2);
+    }
+}
