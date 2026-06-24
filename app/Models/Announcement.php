@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
+use App\Models\User;
 
 class Announcement extends Model
 {
@@ -14,11 +16,20 @@ class Announcement extends Model
         'slug',
     ];
 
-    /**
-     * Relasi: Announcement ini dimiliki oleh (dibuat oleh) satu User.
-     * belongsTo = "satu announcement milik satu user"
-     */
-    public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($announcement) {
+            $announcement->slug = Str::slug($announcement->title);
+
+            if (auth()->check()) {
+                $announcement->users_id = auth()->id();
+            }
+        });
+    }
+
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'users_id');
     }
