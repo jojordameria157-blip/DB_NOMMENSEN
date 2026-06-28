@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 
 class Announcement extends Model
@@ -23,8 +24,8 @@ class Announcement extends Model
         static::creating(function ($announcement) {
             $announcement->slug = Str::slug($announcement->title);
 
-            if (auth()->check()) {
-                $announcement->users_id = auth()->id();
+            if (Auth::check()) {
+                $announcement->users_id = Auth::id();
             }
         });
     }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class News extends Model
 {
@@ -14,9 +15,6 @@ class News extends Model
         'slug',
     ];
 
-    /**
-     * Relasi: News ini dimiliki oleh (dibuat oleh) satu User.
-     */
     public function user(): \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
         return $this->belongsTo(User::class, 'users_id');
