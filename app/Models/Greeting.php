@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Greeting extends Model
 {
     protected $fillable = [
-        'content',
-        'image',
+        'name',
+        'position',
+        'photo',
+        'greeting_text',
     ];
 }

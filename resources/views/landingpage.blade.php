@@ -156,19 +156,34 @@
             <p class="text-sm font-semibold uppercase tracking-widest text-blue-600">Sambutan</p>
             <h2 class="mt-3 text-3xl font-bold text-slate-900">Sambutan Pimpinan</h2>
 
-            @if($greeting)
-                <div class="mt-6 flex flex-col gap-6 sm:flex-row">
-                    <img src="{{ asset('storage/' . $greeting->image) }}"
-                         alt="Sambutan pimpinan"
-                         class="h-32 w-32 rounded-2xl object-cover shadow-sm">
+           @if($greeting)
+    <div class="mt-6 flex flex-col gap-6 sm:flex-row">
 
-                    <div class="leading-8 text-slate-600 [&_a]:text-blue-700 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:mb-3 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5">
-                        {!! \Illuminate\Support\Str::limit(strip_tags($greeting->content), 280) !!}
-                    </div>
-                </div>
-            @else
-                <p class="mt-6 text-slate-500">Data sambutan belum tersedia.</p>
-            @endif
+        <img
+            src="{{ asset('storage/' . $greeting->photo) }}"
+            alt="{{ $greeting->name }}"
+            class="h-32 w-32 rounded-2xl object-cover shadow-sm">
+
+        <div>
+
+            <h3 class="text-xl font-bold text-slate-900">
+                {{ $greeting->name }}
+            </h3>
+
+            <p class="text-blue-600 font-medium">
+                {{ $greeting->position }}
+            </p>
+
+            <div class="mt-4 leading-8 text-slate-600">
+                {!! \Illuminate\Support\Str::limit(strip_tags($greeting->greeting_text), 280) !!}
+            </div>
+
+        </div>
+
+    </div>
+@else
+    <p class="mt-6 text-slate-500">Data sambutan belum tersedia.</p>
+@endif
         </div>
     </div>
 </section>
